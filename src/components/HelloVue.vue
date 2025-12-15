@@ -2,13 +2,20 @@
 console.info("Hello Vue");
 
 const hello = "<h1>Hello Vue!</h1>";
-const classHello = "hello";
-const id = "hello";
+const data = { id: "hello", class: "hello" };
+const buttonDisabled = true;
+function helloWorld() {
+  return "Hello WOrld";
+}
 </script>
 
 <template>
-  <h1 :id v-bind:class="classHello">{{ hello }}</h1>
-  <div v-html="hello" v-bind:class="classHello"></div>
+  <h1 v-bind="data">{{ hello.toUpperCase() }}</h1>
+  <h2>{{ 100 * 200 }}</h2>
+  <h2>{{ helloWorld() }}</h2>
+  <div v-html="hello" :class="data.class"></div>
+
+  <button :disabled="buttonDisabled">This is Button</button>
 </template>
 
 <style scoped>
