@@ -9,10 +9,13 @@ export default defineConfig({
       input: {
         index: "index.html",
         hello: "hello.html",
+        contact: "contact.html",
         counter: "counter.html",
         say_hello: "say-hello.html",
         style: "style.html",
         score: "score.html",
+        todolist: "todolist.html",
+        product: "product.html",
       },
     },
   },

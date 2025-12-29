@@ -16,19 +16,34 @@ function sayHello() {
   person.lastName = document.getElementById("lastName").value;
 }
 const counter = ref(0);
-function increment() {
-  console.log("increment called");
-  counter.value++;
+
+function changeFirstName(event) {
+  person.firstName = event.target.value;
+}
+function changeLastName(event) {
+  person.lastName = event.target.value;
 }
 </script>
 
 <template>
   <div>
-    <button v-on:click="increment">Increment {{ counter }}</button>
-    <br />
-    <input type="text" placeholder="First Name" id="firstName" />
-    <input type="text" placeholder="Last Name" id="lastName" />
-    <button v-on:click="sayHello">Say Hello</button>
+    <form action="">
+      <button v-on:click="counter++">Increment {{ counter }}</button>
+      <br />
+      <input
+        type="text"
+        placeholder="First Name"
+        id="firstName"
+        @input="changeFirstName"
+      />
+      <input
+        type="text"
+        placeholder="Last Name"
+        id="lastName"
+        @input="changeLastName"
+      />
+      <button v-on:click.prevent="sayHello">Say Hello</button>
+    </form>
   </div>
   <h1>Hello {{ fullName }}</h1>
 </template>
